@@ -1,6 +1,6 @@
 {
   "name": "@email-validation/zod",
-  "version": "1.1.8",
+  "version": "1.1.10",
   "description": "A Zod check that an email address can receive mail, with the email-validation.org API, and a React Hook Form helper that checks it on blur or submit without a secret key in the browser.",
   "keywords": [
     "zod",
@@ -12,7 +12,7 @@
     "email-verification",
     "signup"
   ],
-  "homepage": "https://email-validation.org/",
+  "homepage": "https://email-validation.org/docs/guides/zod/",
   "author": "Email Validation LLC <support@email-validation.org>",
   "license": "MIT",
   "type": "module",

@@ -130,7 +130,7 @@ export function SignupForm({ onSignup }: { onSignup: (data: Signup) => Promise<v
   const { errors, isSubmitting } = formState;
   const suggestion = emailCheck.peek(watch('email'))?.params?.didYouMean;
   return (
-    <form onSubmit={handleSubmit(onSignup)} noValidate>
+    <form method="post" onSubmit={handleSubmit(onSignup)} noValidate>
       <input placeholder="Name" {...register('name')} />
       {errors.name && <p role="alert">{errors.name.message}</p>}
       <input type="email" placeholder="Email" {...emailCheck.register(register('email'))} />
@@ -226,7 +226,7 @@ without a key.
   it, so a refinement after the rule runs whatever our answer is; the rule's issue lets later checks continue, as a
   refinement's does, and there is no `abort` option because it could not work.
 - **One check, never retried.** `POST /v1/validate` with `{ email, timeout }` (the address trimmed, nothing else),
-  `Authorization: Bearer <key>`, `User-Agent: email-validation-zod/1.1.8`, redirects never followed. The key goes only
+  `Authorization: Bearer <key>`, `User-Agent: email-validation-zod/1.1.10`, redirects never followed. The key goes only
   to `https://api.email-validation.org` or `https://api-eu.email-validation.org` (plain http only to `localhost`,
   `127.0.0.1` or `[::1]`, for a local stand-in); an `EV_BASE_URL` naming any other host sends nothing.
 - **One check per address per parse, and a small memo.** Each rule keeps a memo: a check in flight is shared at once

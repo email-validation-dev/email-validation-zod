@@ -1,0 +1,44 @@
+# Publishes this package to npm when a version tag is pushed. There is no token anywhere: npm trusts this one workflow
+# of this one repository (npm "Trusted Publisher"), gives it a credential for this run alone, and records on the
+# package's page which commit it was built from (provenance). Every action is pinned to a commit.
+name: publish
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  # the same, started by hand on a version tag, when a run did not reach npm
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  npm:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - name: The tag is the package's version
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - name: Pack
+        run: mkdir out && npm pack --ignore-scripts --pack-destination out && mv out/*.tgz package.tgz
+      # the package on npm is compared with this
+      - name: The file's hash
+        run: sha256sum package.tgz | sed 's/^/file sha256 /'
+      - name: Publish
+        run: npm publish ./package.tgz --ignore-scripts --access public

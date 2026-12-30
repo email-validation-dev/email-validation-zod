@@ -20,7 +20,7 @@
 import { addressOf, allowedOrigin, checkedOutcome, checkMessages, checkStopStatuses, checkTimeouts, DEFAULT_STOP_STATUSES, EU_BASE_URL, errorDetails, exchange, failureOf, isMissing, isResult, issueFor, keyFree, MESSAGES, memoKey, optionsObject, own, paramsFor, pauseMs, payloadOf, retryAfterSeconds, STATUSES, typeError, US_BASE_URL, warn, } from './shared.js';
 export { DEFAULT_STOP_STATUSES, EU_BASE_URL, isEmailIssue, MESSAGES, STATUSES, US_BASE_URL, } from './shared.js';
 /** Said once when `browserKey` is not a browser key (as the form guard writes one). */
-export const NOT_BROWSER_KEY_WARNING = 'email-validation: Not a browser key; nothing is checked in the browser.';
+export const NOT_BROWSER_KEY_WARNING = 'email-validation: Not a browser key; nothing is checked in the browser. If it is another key of yours, everyone can read it here: take it out, then revoke it or roll it with “Stop the old key now”.';
 /** Said once by a rule, when our API refuses the key. */
 const KEY_REFUSED_WARNING = 'email-validation.org: addresses are not checked on this page: our API refused the browser key, or no credits are left. See your dashboard.';
 // A browser key carries the word `browser` right after `ev_live_` and the 22-character account part; only our server

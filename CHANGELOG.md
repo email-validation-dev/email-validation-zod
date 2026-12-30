@@ -2,6 +2,15 @@
 
 All notable changes to `@email-validation/zod`. Semantic Versioning.
 
+## [1.1.10] - 2026-12-30
+
+- Security fixes. Please add `method="post"` to your own form.
+
+## [1.1.9] - 2026-12-29
+
+- When a key that is not a browser key stands in the page, the console message now says what to do: take it out, then
+  revoke it or roll it with “Stop the old key now”.
+
 ## [1.1.8] - 2026-12-26
 
 - Security fixes. Please update to 1.1.8.

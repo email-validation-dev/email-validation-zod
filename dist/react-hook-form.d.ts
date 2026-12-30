@@ -1,7 +1,7 @@
 import { type CheckPayload, type EmailIssueParams, type MessageKind, type NotCheckedReason, type Status, type WarnLogger } from './shared.ts';
 export { DEFAULT_STOP_STATUSES, type EmailIssueParams, EU_BASE_URL, isEmailIssue, MESSAGES, type MessageKind, STATUSES, type Status, US_BASE_URL, } from './shared.ts';
 /** Said once when `browserKey` is not a browser key (as the form guard writes one). */
-export declare const NOT_BROWSER_KEY_WARNING = "email-validation: Not a browser key; nothing is checked in the browser.";
+export declare const NOT_BROWSER_KEY_WARNING = "email-validation: Not a browser key; nothing is checked in the browser. If it is another key of yours, everyone can read it here: take it out, then revoke it or roll it with \u201CStop the old key now\u201D.";
 export interface BrowserCheckOptions {
     /** Your endpoint (`emailCheckHandler()`), such as `/api/check-email`. Give this or `browserKey`. */
     endpoint?: string;
