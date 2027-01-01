@@ -1,6 +1,6 @@
 import { EmailCheckMemo } from './memo.ts';
 import { type EmailValidationOutcome, type MessageKind, type Status, type WarnLogger } from './shared.ts';
-export declare const USER_AGENT = "email-validation-zod/1.1.10";
+export declare const USER_AGENT = "email-validation-zod/1.1.11";
 /** The server check's options (`deliverableEmail()`, `emailResult()`). */
 export interface ServerOptions {
     /**

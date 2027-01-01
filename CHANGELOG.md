@@ -2,6 +2,11 @@
 
 All notable changes to `@email-validation/zod`. Semantic Versioning.
 
+## [1.1.11] - 2027-01-01
+
+- The instructions in the download now install the package from npm. No change in the code. Please update to
+  1.1.11.
+
 ## [1.1.10] - 2026-12-30
 
 - Security fixes. Please add `method="post"` to your own form.
